@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wave-rovo-agents — AI team agents for Atlassian Rovo, as code</title>
+<meta name="description" content="Open-source Atlassian Forge app defining eight AI operations-team agents for Rovo, with versioned prompts and Copilot skills. MIT licensed.">
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#172b4d;background:#fff;line-height:1.6}
+  header{background:#0052cc;color:#fff;padding:3rem 1.5rem}
+  header h1{margin:0 0 .5rem;font-size:2.2rem}
+  header p{margin:0;max-width:44rem;opacity:.92}
+  main{max-width:52rem;margin:0 auto;padding:2rem 1.5rem 3rem}
+  h2{margin-top:2.2rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+  .card{border:1px solid #dfe1e6;border-radius:8px;padding:1rem}
+  .card h3{margin:.2rem 0 .4rem;font-size:1rem}
+  .card p{margin:0;font-size:.92rem;color:#42526e}
+  code{background:#f4f5f7;padding:.1rem .35rem;border-radius:4px}
+  pre{background:#172b4d;color:#fff;padding:1rem;border-radius:8px;overflow:auto}
+  a{color:#0052cc}
+  footer{border-top:1px solid #dfe1e6;padding:1.5rem;color:#6b778c;font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>wave-rovo-agents</h1>
+  <p>An open-source Atlassian Forge app that defines a small AI operations team as Rovo agents — definition-as-code instead of manual in-product setup. MIT licensed, maintained by Wave of Entertainment LLC.</p>
+</header>
+<main>
+  <h2>The eight agents</h2>
+  <div class="grid">
+    <div class="card"><h3>Operations Manager</h3><p>Coordinates the team, owns dispatch and verification.</p></div>
+    <div class="card"><h3>Administrator</h3><p>Workspace and CRM administration, reports, post-call job creation.</p></div>
+    <div class="card"><h3>Finance &amp; Security</h3><p>Read-only finance review and security oversight.</p></div>
+    <div class="card"><h3>Support &amp; Build</h3><p>Customer support, tickets, and build work.</p></div>
+    <div class="card"><h3>Team Trainer</h3><p>Code handoffs and training the other seats.</p></div>
+    <div class="card"><h3>Local Desk</h3><p>Local workspace files, feedback, and meeting reports.</p></div>
+    <div class="card"><h3>Instructor / HR</h3><p>Training, classes, and events hosting.</p></div>
+    <div class="card"><h3>Product Research</h3><p>Marketplace product research with strict profit gates.</p></div>
+  </div>
+
+  <h2>Governance built into every prompt</h2>
+  <p>The owner holds final decisions. No invented facts. Verification before closure. Money, contracts, and signatures stay with the human owner. Each agent's identity and instructions live in a versioned prompt file in the public repository, with a matching GitHub Copilot skill per seat.</p>
+
+  <h2>Get the code</h2>
+  <p>Source, prompts, skills, and documentation: <a href="https://github.com/litcite/wave-rovo-agents">github.com/litcite/wave-rovo-agents</a></p>
+  <pre>git clone https://github.com/litcite/wave-rovo-agents.git</pre>
+  <p>Deploy with the Atlassian Forge CLI (<code>forge deploy</code>, <code>forge install</code>) on a site where Rovo is activated. See the repository README for preconditions.</p>
+
+  <h2>License &amp; contact</h2>
+  <p>MIT License — see the <a href="https://github.com/litcite/wave-rovo-agents/blob/main/LICENSE">LICENSE</a> file. Copyright 2026 Wave of Entertainment LLC.</p>
+  <p>Maintainer contact: <a href="mailto:waveofentertainment@gmail.com">waveofentertainment@gmail.com</a></p>
+</main>
+<footer>wave-rovo-agents · open source under the MIT license · maintained by Wave of Entertainment LLC</footer>
+</body>
+</html>

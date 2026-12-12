@@ -9,8 +9,8 @@ Program criteria (official page, accessed Dec 10, 2026) — all four
 required before applying:
 
 1. Project licensed under an OSI-approved license. ✔ MIT (see `LICENSE`)
-2. Project source code available for download (public repository). ⏳ repo to be published
-3. Project has a publicly accessible website. ⏳ placeholder below
+2. Project source code available for download (public repository). ✔ https://github.com/litcite/wave-rovo-agents (pushed Dec 12, 2026)
+3. Project has a publicly accessible website. ✔ docs/index.html, GitHub Pages: https://litcite.github.io/wave-rovo-agents/ (enable Pages: Settings → Pages → branch main, folder /docs)
 4. Atlassian's software accessible to the public — the requested cloud
    site must be set up with public access before applying. ⏳ site to be created
 
@@ -39,10 +39,10 @@ MIT License (OSI-approved). Full text in the repository `LICENSE` file;
 copyright Wave of Entertainment LLC, 2026.
 
 **Source code repository URL:**
-`<REPO_URL_PLACEHOLDER — public GitHub repository, to be created by the maintainer>`
+https://github.com/litcite/wave-rovo-agents
 
 **Project website URL:**
-`<WEBSITE_URL_PLACEHOLDER — publicly accessible project page, e.g. the repository's GitHub Pages site or README landing page>`
+https://litcite.github.io/wave-rovo-agents/
 
 **Atlassian cloud site requested for:**
 `<SITE_URL_PLACEHOLDER — a new, separate cloud site created for this
@@ -64,14 +64,14 @@ separate, separately licensed systems and will not be conducted on the
 requested site. We are applying for the project, not for the business.
 
 **Maintainer / contact:**
-Wave of Entertainment LLC — `<CONTACT_EMAIL_PLACEHOLDER>`
+Wave of Entertainment LLC — waveofentertainment@gmail.com
 
 ---
 
 ## Pre-submission checklist (owner steps)
 
-- [ ] Publish the public repository (MIT license visible, source downloadable).
-- [ ] Publish the project website (publicly accessible).
+- [x] Publish the public repository (MIT license visible, source downloadable). Done Dec 12, 2026.
+- [ ] Publish the project website: enable GitHub Pages (Settings → Pages → main, /docs), verify https://litcite.github.io/wave-rovo-agents/ loads.
 - [ ] Create the separate cloud site for the project; activate Jira/Confluence.
 - [ ] Enable **public access** on that site (program requirement).
 - [ ] Fill every placeholder above with the real URLs/contact.
