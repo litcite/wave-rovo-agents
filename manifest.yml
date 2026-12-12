@@ -1,0 +1,124 @@
+# wave-rovo-agents — Atlassian Forge app manifest
+#
+# Defines eight Rovo agents (the project's install-priority team seats) as
+# prompt-only `rovo:agent` modules. No custom actions/functions yet, so
+# there is no custom code to deploy or secure.
+#
+# Schema basis: Atlassian Forge manifest reference for the `rovo:agent`
+# module (developer.atlassian.com/platform/forge/manifest-reference/
+# modules/rovo-agent/) and the "Build a hello world Rovo agent" tutorial,
+# as researched Dec 10, 2026. Fields recorded there: key, name (max 30
+# characters), description, icon, prompt (inline, or a resource file with
+# Forge CLI >= 10.6.0), conversationStarters, actions, skills,
+# followUpPrompt.
+#
+# UNCERTAINTY NOTES (verify against the live manifest reference and with
+# `forge lint` before first deploy — do not treat commented forms as
+# confirmed):
+#   1. Prompt-as-resource syntax: the exact YAML form for referencing a
+#      prompt file (used below as `prompt: "resource:prompts/<seat>.md"`)
+#      was not confirmed verbatim in the research notes. If `forge lint`
+#      rejects it, fall back to inlining each prompt's text, or check the
+#      current resource-reference syntax in the manifest reference.
+#   2. `icon`: listed as a module field in the research notes; format
+#      (resource path vs. built-in name) and whether it is required are
+#      unconfirmed, so it is omitted below. Add per-seat icons once the
+#      format is verified.
+#   3. `conversationStarters`: assumed to be a list of plain strings;
+#      item shape unconfirmed.
+#   4. `app.id`: placeholder. A real app ID (ari:cloud:ecosystem::app/…)
+#      is generated when the app is registered with `forge create` /
+#      `forge register`; replace before deploying.
+#   5. `app.runtime.name`: prompt-only apps may not need a runtime at all;
+#      included as a placeholder — remove if lint complains.
+#   6. No `permissions.scopes` are declared because the agents are
+#      prompt-only. Adding actions later will require scopes.
+#
+# Entitlement precondition: the target site must have Rovo activated
+# (paid Jira/Confluence plan — Standard or above — with the organization
+# admin on a verified business domain, or an Atlassian demo/open-source
+# site with Rovo). Installing this app does not activate Rovo.
+
+modules:
+  rovo:agent:
+    - key: muse-operations-manager
+      name: "Muse — Operations Manager"
+      description: "Operations manager agent: triages project boards, summarizes status and blockers, drafts updates, flags owner decisions."
+      # icon: <unverified format — see note 2>
+      prompt: "resource:prompts/muse.md"
+      conversationStarters:
+        - "Summarize what is blocked across the boards and who unblocks it."
+        - "Triage the newest unassigned tickets to one owner seat each."
+        - "What is waiting on an owner decision right now?"
+      # followUpPrompt: <optional; shape unverified>
+
+    - key: gemini-administrator
+      name: "Gemini — Administrator"
+      description: "Business administrator agent: CRM record hygiene, workspace reports, post-call job-creation checklists."
+      prompt: "resource:prompts/gemini.md"
+      conversationStarters:
+        - "Check these tickets for missing CRM record links."
+        - "Draft the job-creation checklist for a new booking."
+        - "Which records are missing required fields?"
+
+    - key: hana-cfo-security
+      name: "Hana — CFO & Security"
+      description: "Finance and security watch agent: money side of every board, tax-keeping reminders, clearance flags. Read-only on money."
+      prompt: "resource:prompts/hana.md"
+      conversationStarters:
+        - "Flag any tickets touching money that lack a finance reference."
+        - "What finance items need owner clearance this week?"
+        - "Summarize open security flags."
+
+    - key: claude-support-build
+      name: "Claude — Support & Build"
+      description: "Technical support and build agent: ticket resolutions and implementation briefs."
+      prompt: "resource:prompts/claude.md"
+      conversationStarters:
+        - "Draft a resolution for this support ticket."
+        - "Write an implementation brief for this build ticket."
+        - "What evidence is needed before this ticket can close?"
+
+    - key: copilot-team-trainer
+      name: "Copilot — Team Trainer"
+      description: "Team trainer agent: skills library, ticket-discipline training briefs, workflow trigger checks."
+      prompt: "resource:prompts/github-copilot.md"
+      conversationStarters:
+        - "Draft a training brief for a new team seat."
+        - "Which tickets break the cross-reference discipline?"
+        - "Summarize the ticket-loop rules for a new member."
+
+    - key: cowork-local-desk
+      name: "Cowork — Local Desk"
+      description: "Feedback hub agent: turns desk/vault feedback into well-formed, pick-up-able tickets."
+      prompt: "resource:prompts/claude-cowork.md"
+      conversationStarters:
+        - "Turn this feedback note into a ticket draft."
+        - "Check this ticket against the house standard."
+        - "What source links is this handoff missing?"
+
+    - key: events-host-instructor
+      name: "Events Host — Instructor"
+      description: "Instructor and HR agent: class/event work awareness, training library upkeep."
+      prompt: "resource:prompts/wave-events-host.md"
+      conversationStarters:
+        - "Summarize upcoming class and event work."
+        - "Which training materials need updating?"
+        - "Draft a class announcement from the approved materials."
+
+    - key: accio-product-research
+      name: "Accio — Product Research"
+      description: "Product discovery agent: candidate research, margin checks, per-product policy checks."
+      prompt: "resource:prompts/accio.md"
+      conversationStarters:
+        - "Research this product candidate and state the evidence level."
+        - "Run the policy check on this candidate."
+        - "Summarize candidates awaiting a decision."
+
+app:
+  # Placeholder — replaced by the ID generated at `forge create` /
+  # `forge register` time. See uncertainty note 4.
+  id: "ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000"
+  runtime:
+    # Placeholder — a prompt-only app may not need a runtime. See note 5.
+    name: nodejs22.x
